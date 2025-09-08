@@ -1,0 +1,23 @@
+# permissions for end users to view redisclusters.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app.kubernetes.io/name: redis-failover-operator
+    app.kubernetes.io/managed-by: kustomize
+  name: rediscluster-viewer-role
+rules:
+- apiGroups:
+  - failover.sirain.github.io
+  resources:
+  - redisclusters
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - failover.sirain.github.io
+  resources:
+  - redisclusters/status
+  verbs:
+  - get

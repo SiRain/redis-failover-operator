@@ -1,0 +1,27 @@
+# permissions for end users to edit redisclusters.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app.kubernetes.io/name: redis-failover-operator
+    app.kubernetes.io/managed-by: kustomize
+  name: rediscluster-editor-role
+rules:
+- apiGroups:
+  - failover.sirain.github.io
+  resources:
+  - redisclusters
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - failover.sirain.github.io
+  resources:
+  - redisclusters/status
+  verbs:
+  - get
