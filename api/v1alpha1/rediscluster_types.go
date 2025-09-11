@@ -70,7 +70,7 @@ func (r *RedisCluster) Validate() error {
 	nodeToMaster := make(map[string]string)
 	for pod, node := range r.Spec.InitialMasterNodeMap {
 		if existingPod, exists := nodeToMaster[node]; exists {
-			return fmt.Errorf("multiple masters assigned to node %s: %s and %s", node, existingPod, pod)
+			return fmt.Errorf("多个主节点分配到节点 %s: %s 和 %s", node, existingPod, pod)
 		}
 		nodeToMaster[node] = pod
 	}
@@ -79,6 +79,7 @@ func (r *RedisCluster) Validate() error {
 
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
+
 // RedisCluster is the Schema for the redisclusters API
 type RedisCluster struct {
 	metav1.TypeMeta   `json:",inline"`

@@ -4,6 +4,18 @@ metadata:
   labels:
     app.kubernetes.io/name: redis-failover-operator
     app.kubernetes.io/managed-by: kustomize
-  name: rediscluster-sample
+  name: my-redis-cluster
+  namespace: prod
 spec:
-  # TODO(user): Add fields here
+  statefulSetName: redis-cluster-prod
+  namespace: prod
+  replicas: 6
+  desiredMastersPerNode: 1
+  initialMasterNodeMap:
+    redis-cluster-prod-0: master1
+    redis-cluster-prod-1: master2
+    redis-cluster-prod-2: master3
+  redisConnection:
+    serviceName: redis-cluster-prod-headless
+    port: 6379
+    password: 125eff9a2db4543e3ab830c4a2de487026f808d5b03b0015dfb0531983812f

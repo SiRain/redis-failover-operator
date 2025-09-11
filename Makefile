@@ -144,6 +144,25 @@ run: manifests generate fmt vet ## Run a controller from your host.
 docker-build: ## Build docker image with the manager.
 	$(CONTAINER_TOOL) build -t ${IMG} .
 
+.PHONY: docker-build-local
+docker-build-local:
+	$(CONTAINER_TOOL) build \
+  	--build-arg BASE_GO_IMAGE=localhost/golang:1.24 \
+  	--build-arg BASE_DISTROLESS_IMAGE=localhost/distroless:nonroot \
+  	--pull=false \
+  	--load=true \
+  	-t ${IMG}  .
+
+.PHONY: docker-buildx-local
+docker-buildx-local:
+	$(CONTAINER_TOOL) buildx build \
+	--platform ${PLATFORMS} \
+	--build-arg BASE_GO_IMAGE=golang:1.24 \
+	--build-arg BASE_DISTROLESS_IMAGE=local-distroless:nonroot \
+	--pull=false \
+	--load=true \
+	-t ${IMG}  .
+
 .PHONY: docker-push
 docker-push: ## Push docker image with the manager.
 	$(CONTAINER_TOOL) push ${IMG}
